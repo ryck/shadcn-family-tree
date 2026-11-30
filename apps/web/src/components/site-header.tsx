@@ -27,7 +27,7 @@ export function SiteHeader() {
         */}
         <nav
           aria-label="Main"
-          className="flex items-center gap-6 font-mono text-sm text-muted-foreground"
+          className="flex items-center gap-3 font-mono text-xs text-muted-foreground sm:gap-6 sm:text-sm"
         >
           <Link
             to="/playground"
