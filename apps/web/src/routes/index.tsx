@@ -39,7 +39,7 @@ function Home() {
         <section className="mx-auto w-full max-w-5xl px-6 pt-16 pb-10">
           <Eyebrow>shadcn registry component</Eyebrow>
 
-          <div className="mt-4 flex items-center justify-between gap-6">
+          <div className="mt-4 flex items-start justify-between gap-6">
             <h1 className="max-w-2xl font-heading text-4xl font-medium tracking-tight text-balance sm:text-5xl">
               Family trees that know{" "}
               <span className="text-primary">who everyone is to you.</span>
