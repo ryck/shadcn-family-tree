@@ -92,7 +92,7 @@ for a real consumer project.
 
 ```bash
 pnpm install
-pnpm dev              # the site on :3000
+pnpm dev              # the site on https://shadcn-family-tree.localhost
 pnpm test             # layout and kinship unit tests
 pnpm typecheck
 pnpm lint             # oxlint
@@ -100,6 +100,8 @@ pnpm lint:fix
 pnpm format           # oxfmt (add --check in CI)
 pnpm registry:build   # regenerate apps/web/public/r
 ```
+
+The dev URL comes from [portless](https://portless.sh). The first run asks for your password, to use port 443 and trust a local certificate. `PORTLESS=0 pnpm dev` skips it and uses Vite's own port.
 
 Rerun `pnpm registry:build` after changing anything under
 `packages/family-tree/src` — the built JSON is what consumers install, and it is
