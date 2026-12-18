@@ -25,11 +25,19 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
-      { property: "og:image", content: `${site.url}/og.png` },
+      // Animated: the install command typed out, then its output. Made by
+      // scripts/og-image.mjs
+      { property: "og:image", content: `${site.url}/og.gif` },
+      { property: "og:image:type", content: "image/gif" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: TITLE },
-      { name: "twitter:image", content: `${site.url}/og.png` },
+      { name: "twitter:image", content: `${site.url}/og.gif` },
+      // The same, as a video: Telegram shows only a GIF's first frame
+      { property: "og:video", content: `${site.url}/og.mp4` },
+      { property: "og:video:type", content: "video/mp4" },
+      { property: "og:video:width", content: "1200" },
+      { property: "og:video:height", content: "630" },
       { name: "theme-color", content: "#0a0a0a" },
     ],
     links: [

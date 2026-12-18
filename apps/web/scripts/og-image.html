@@ -1,0 +1,174 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("FONT_INTER") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "JetBrainsMono";
+        src: url("FONT_MONO") format("woff2");
+        font-weight: 100 900;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #0a0a0a;
+        font-family: Inter, system-ui, sans-serif;
+        color: #fafafa;
+        overflow: hidden;
+        position: relative;
+      }
+      /* The same single warm bloom as rtk-query-devtools' card. */
+      .glow {
+        position: absolute;
+        right: -140px;
+        bottom: -220px;
+        width: 760px;
+        height: 620px;
+        background: radial-gradient(
+          circle,
+          rgba(208, 135, 0, 0.14),
+          transparent 62%
+        );
+      }
+      .page {
+        position: relative;
+        padding: 54px 64px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .wordmark {
+        font-family: JetBrainsMono, monospace;
+        font-size: 23px;
+        color: #a1a1a1;
+      }
+      .wordmark b {
+        color: #d08700;
+        font-weight: inherit;
+      }
+      h1 {
+        margin-top: 30px;
+        font-size: 55px;
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: -0.021em;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 .dim {
+        color: #d4d4d4;
+      }
+      .term {
+        margin-top: auto;
+        border: 1px solid #262626;
+        border-radius: 16px;
+        background: #171717;
+        padding: 20px 24px;
+        font-family: JetBrainsMono, monospace;
+        font-size: 21px;
+        line-height: 1.6;
+      }
+      .dir {
+        color: #95e6cb;
+        font-weight: 700;
+      }
+      .branch {
+        color: #f07178;
+        font-weight: 700;
+      }
+      .lang {
+        color: #e6b450;
+        font-weight: 700;
+      }
+      .muted {
+        color: #a1a1a1;
+      }
+      .prompt {
+        color: #aad94c;
+      }
+      .cursor {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.15em;
+        margin-left: 2px;
+        vertical-align: text-bottom;
+        background: #d08700;
+      }
+      .cursor[hidden] {
+        display: none;
+      }
+      .url {
+        margin-top: 24px;
+        font-family: JetBrainsMono, monospace;
+        font-size: 21px;
+        color: #d08700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="page">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <g
+            stroke="#fafafa"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 7v3" />
+            <path d="M5 14.5v-2.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.5" />
+          </g>
+          <circle cx="12" cy="4.25" r="2.6" fill="#d08700" />
+          <circle cx="5" cy="17.25" r="2.6" fill="#fafafa" />
+          <circle cx="19" cy="17.25" r="2.6" fill="#fafafa" />
+        </svg>
+        <span class="wordmark">shadcn-family-<b>tree</b></span>
+      </div>
+
+      <h1>
+        <span>A family tree for shadcn/ui.</span>
+        <span class="dim">Every card knows how it’s related.</span>
+      </h1>
+
+      <div class="term">
+        <div>
+          <span class="dir">~/Projects/app</span>
+          <span class="muted">on</span>
+          <span class="branch">main</span>
+          <span class="muted">via</span>
+          <span class="lang">node v24</span>
+        </div>
+        <div>
+          <span class="prompt">❯</span>
+          <span id="cmd">npx shadcn@latest add @familytree/family-tree</span
+          ><span id="cursor" class="cursor" hidden></span>
+        </div>
+        <!-- Shown line by line in the GIF; shortened from what the CLI prints -->
+        <div id="out" class="muted">
+          <div>✔ Checking registry.</div>
+          <div>✔ Created 15 files:</div>
+          <div>&nbsp;&nbsp;- components/ui/family-tree/family-tree.tsx</div>
+        </div>
+      </div>
+
+      <div class="url">shadcn-family-tree.ryck.dev</div>
+    </div>
+  </body>
+</html>
