@@ -9,9 +9,12 @@ import { Eyebrow } from "@/components/eyebrow"
 import { MarkIcon } from "@/components/mark-icon"
 import { SiteShell } from "@/components/site-shell"
 import { hollis } from "@/data/hollis"
-import { installCommand } from "@/lib/site"
+import { installCommand, site } from "@/lib/site"
 
-export const Route = createFileRoute("/")({ component: Home })
+export const Route = createFileRoute("/")({
+  head: () => ({ links: [{ rel: "canonical", href: site.url }] }),
+  component: Home,
+})
 
 const FEATURES = [
   {

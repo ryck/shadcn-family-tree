@@ -8,9 +8,30 @@ import { Separator } from "@workspace/ui/components/separator"
 
 import { SiteHeader } from "@/components/site-header"
 import { datasets } from "@/data"
+import { site } from "@/lib/site"
 import type { DatasetKey } from "@/data"
 
-export const Route = createFileRoute("/playground")({ component: Playground })
+const TITLE = "Playground — shadcn-family-tree"
+const DESCRIPTION =
+  "Try shadcn-family-tree live: switch between sample families, focus a person and watch the relationship badges and branch colours follow."
+const URL = `${site.url}/playground`
+
+export const Route = createFileRoute("/playground")({
+  // Overrides the root's page-specific tags; the rest carry over.
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: URL },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: URL }],
+  }),
+  component: Playground,
+})
 
 function Playground() {
   const [key, setKey] = React.useState<DatasetKey>("hollis")

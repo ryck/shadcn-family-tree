@@ -4,7 +4,25 @@ import { Eyebrow } from "@/components/eyebrow"
 import { SiteShell } from "@/components/site-shell"
 import { installCommand, site } from "@/lib/site"
 
+const TITLE = "Documentation — shadcn-family-tree"
+const DESCRIPTION =
+  "How to install and use shadcn-family-tree: the data model, props, relationship terms, theming and accessibility of a family tree component for shadcn/ui."
+const URL = `${site.url}/documentation`
+
 export const Route = createFileRoute("/documentation")({
+  // Overrides the root's page-specific tags; the rest carry over.
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: URL },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: URL }],
+  }),
   component: Documentation,
 })
 
