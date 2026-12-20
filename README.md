@@ -113,4 +113,4 @@ Linting is [oxlint](https://oxc.rs) and formatting is
 workspace rather than per package. oxfmt handles Tailwind class sorting
 natively, so `prettier-plugin-tailwindcss` is no longer needed.
 
-Built with shadcn/ui (Base UI), TanStack Start, Tailwind v4 and lucide, on Node 24 (LTS).
+Built with shadcn/ui (Base UI), TanStack Start, Tailwind v4 and lucide, on Node 26 (LTS).

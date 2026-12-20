@@ -32,7 +32,7 @@
     "@vitejs/plugin-react": "^6",
     "playwright": "^1.66.0",
     "portless": "^0.18.1",
-    "typescript": "^7",
+    "typescript": "^7.1.2",
     "vite": "^8"
   }
 }
