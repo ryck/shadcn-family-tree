@@ -11,6 +11,7 @@
     "url": "https://github.com/ryck/shadcn-family-tree/issues"
   },
   "scripts": {
+    "prepare": "lefthook install",
     "build": "turbo build",
     "dev": "turbo dev",
     "typecheck": "turbo typecheck",
@@ -24,6 +25,7 @@
     "ncu": "pnpm dlx npm-check-updates --interactive --format group --cooldown 1d --workspaces --root"
   },
   "devDependencies": {
+    "lefthook": "^2.3.3",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "shadcn": "^4.23.1",

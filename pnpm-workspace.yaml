@@ -7,3 +7,5 @@ allowBuilds:
   lightningcss: true
   unrs-resolver: true
   msw: false
+  # Hooks are installed by the prepare script instead
+  lefthook: false
