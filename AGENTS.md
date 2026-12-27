@@ -39,13 +39,21 @@ customise.** `registry.json` lists `button`, `card`, `badge` and friends as bare
 from this repo. Editing `packages/ui/src/components/*` would make `apps/web` demo
 something nobody can install. Style site chrome with classes instead.
 
-**`packages/family-tree` imports consumer-shaped paths** (`@/components/ui/card`,
-`@/lib/utils`) so the registry can ship its files unmodified. Inside the monorepo those
-resolve through the one-line re-export shims in `apps/web/src/components/ui/`.
+**`packages/family-tree` imports consumer-shaped paths** (`@/components/ui/card`) so
+the registry can ship its files unmodified. Inside the monorepo those resolve through
+the one-line re-export shims in `apps/web/src/components/ui/`. `cn` comes from the `cn`
+package, listed in the registry item's `dependencies`: keep that list in step with the
+component's imports.
 
 **Every route is prerendered.** There is no server at runtime. `crawlLinks` only finds
 what is reachable from `/`, so an unlinked route has to be named in `pages` in
 `apps/web/vite.config.ts` — `/gonzalez` is there for exactly this reason.
+
+**Keep `CHANGELOG.md` current.** When a commit changes what users of the component,
+the registry item or the site see, add a line under today's date, in Added, Changed,
+Removed or Fixed. One line per bullet, no nesting, only inline code and absolute links
+(`apps/web/src/lib/changelog.test.ts` fails otherwise). Skip chores, CI and formatting.
+`/changelog` renders it at build time.
 
 ## Style
 

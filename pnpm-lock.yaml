@@ -233,6 +233,9 @@ importers:
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      cn:
+        specifier: ^0.5.2
+        version: 0.5.2
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -279,6 +282,9 @@ importers:
       '@workspace/ui':
         specifier: workspace:*
         version: link:../ui
+      cn:
+        specifier: ^0.5.2
+        version: 0.5.2
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)

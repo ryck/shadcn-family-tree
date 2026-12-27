@@ -69,8 +69,8 @@ function Documentation() {
             <P>
               The component and its whole engine install as one registry item.
               It pulls in the shadcn primitives it composes — card, badge,
-              button, separator, toggle-group and tooltip — and has no runtime
-              dependencies of its own.
+              button, separator, toggle-group and tooltip — and one runtime
+              dependency of its own, <Cd>cn</Cd>, for merging class names.
             </P>
             <Code>{installCommand}</Code>
             <P>

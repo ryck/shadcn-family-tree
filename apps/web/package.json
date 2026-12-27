@@ -19,6 +19,7 @@
     "@tanstack/router-plugin": "latest",
     "@workspace/family-tree": "workspace:*",
     "@workspace/ui": "workspace:*",
+    "cn": "^0.5.2",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

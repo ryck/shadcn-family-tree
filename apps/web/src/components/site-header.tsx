@@ -26,7 +26,7 @@ export function SiteHeader() {
         */}
         <nav
           aria-label="Main"
-          className="flex items-center gap-3 font-mono text-xs text-muted-foreground sm:gap-6 sm:text-sm"
+          className="flex items-center gap-2 font-mono text-xs text-muted-foreground sm:gap-6 sm:text-sm"
         >
           <Link
             to="/playground"
@@ -41,6 +41,13 @@ export function SiteHeader() {
             activeProps={{ className: navLinkActive }}
           >
             Documentation
+          </Link>
+          <Link
+            to="/changelog"
+            className={navLink}
+            activeProps={{ className: navLinkActive }}
+          >
+            Changelog
           </Link>
           <a
             href={site.github}

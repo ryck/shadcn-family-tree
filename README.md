@@ -6,7 +6,8 @@ anyone and the whole tree re-labels itself around them — _father_, _step-mothe
 _half-brother_, _first cousin once removed_ — all calculated from the graph.
 
 **[shadcn-family-tree.ryck.dev](https://shadcn-family-tree.ryck.dev)** — docs, a
-live [playground](https://shadcn-family-tree.ryck.dev/playground), and the registry.
+live [playground](https://shadcn-family-tree.ryck.dev/playground), the registry, and
+the [changelog](CHANGELOG.md).
 
 ```bash
 npx shadcn@latest add https://shadcn-family-tree.ryck.dev/r/family-tree.json
@@ -82,9 +83,10 @@ apps/web               TanStack Start site: landing, /playground, /documentation
 registry.json          registry manifest, built to apps/web/public/r
 ```
 
-The component's source imports shadcn primitives as `@/components/ui/card` and
-`@/lib/utils` — the paths a _consumer_ has — so the registry can ship the files
-unmodified. Inside the monorepo those specifiers resolve through thin re-export
+The component's source imports shadcn primitives as `@/components/ui/card` — the
+path a _consumer_ has — and `cn` from the [`cn`](https://www.npmjs.com/package/cn)
+package, which the registry item lists as its one dependency, so the registry can
+ship the files unmodified. Inside the monorepo those specifiers resolve through thin re-export
 shims in `apps/web/src/components/ui/`, which makes the app an honest stand-in
 for a real consumer project.
 

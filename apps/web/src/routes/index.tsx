@@ -30,8 +30,8 @@ const FEATURES = [
     body: "The four grandparent lines of whoever you are viewing as get their own hue, so the palette always answers: which side of the family is this?",
   },
   {
-    title: "Zero dependencies",
-    body: "The layout, the kinship calculus and the pan/zoom are all in the source you install. No graph library, no canvas runtime.",
+    title: "No graph library",
+    body: "The layout, the kinship calculus and the pan/zoom are all in the source you install. No graph library, no canvas runtime: its one dependency is cn, for class names.",
   },
 ]
 

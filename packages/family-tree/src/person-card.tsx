@@ -9,7 +9,7 @@ import {
 
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 import { ageHint, lifespanWithAge } from "./dates"
 import type { Person, Relationship, Sex } from "./types"

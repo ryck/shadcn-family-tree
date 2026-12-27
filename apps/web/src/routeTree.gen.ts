@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as DocumentationRouteImport } from './routes/documentation'
 import { Route as GonzalezRouteImport } from './routes/gonzalez'
 import { Route as PlaygroundRouteImport } from './routes/playground'
@@ -17,6 +18,11 @@ import { Route as PlaygroundRouteImport } from './routes/playground'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogRoute = ChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentationRoute = DocumentationRouteImport.update({
@@ -37,12 +43,14 @@ const PlaygroundRoute = PlaygroundRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/changelog': typeof ChangelogRoute
   '/documentation': typeof DocumentationRoute
   '/gonzalez': typeof GonzalezRoute
   '/playground': typeof PlaygroundRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/changelog': typeof ChangelogRoute
   '/documentation': typeof DocumentationRoute
   '/gonzalez': typeof GonzalezRoute
   '/playground': typeof PlaygroundRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/changelog': typeof ChangelogRoute
   '/documentation': typeof DocumentationRoute
   '/gonzalez': typeof GonzalezRoute
   '/playground': typeof PlaygroundRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/documentation' | '/gonzalez' | '/playground'
+  fullPaths: '/' | '/changelog' | '/documentation' | '/gonzalez' | '/playground'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/documentation' | '/gonzalez' | '/playground'
-  id: '__root__' | '/' | '/documentation' | '/gonzalez' | '/playground'
+  to: '/' | '/changelog' | '/documentation' | '/gonzalez' | '/playground'
+  id:
+    | '__root__'
+    | '/'
+    | '/changelog'
+    | '/documentation'
+    | '/gonzalez'
+    | '/playground'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChangelogRoute: typeof ChangelogRoute
   DocumentationRoute: typeof DocumentationRoute
   GonzalezRoute: typeof GonzalezRoute
   PlaygroundRoute: typeof PlaygroundRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog': {
+      id: '/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ChangelogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documentation': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChangelogRoute: ChangelogRoute,
   DocumentationRoute: DocumentationRoute,
   GonzalezRoute: GonzalezRoute,
   PlaygroundRoute: PlaygroundRoute,

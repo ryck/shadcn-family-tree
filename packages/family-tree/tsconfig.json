@@ -14,8 +14,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
-      "@/components/ui/*": ["../ui/src/components/*"],
-      "@/lib/utils": ["../ui/src/lib/utils"]
+      "@/components/ui/*": ["../ui/src/components/*"]
     }
   },
   "include": ["src"],
