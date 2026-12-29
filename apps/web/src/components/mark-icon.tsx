@@ -1,28 +1,29 @@
 import type { SVGProps } from "react"
 
 /**
- * The project mark: one node, a drop, a sibling bus, two children — the same
- * shape the component draws. Kept in sync with `public/favicon.svg` and
- * `public/logo.svg`.
+ * The project mark: the family's rounded frame, holding a small tree, one
+ * node (the amber root), a drop, a sibling bus and two children, the same
+ * shape the component draws. Kept in sync with `public/favicon.svg`,
+ * `public/logo.svg` and `scripts/og-image.html`.
  */
 export function MarkIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+    <svg viewBox="0 0 64 64" aria-hidden {...props}>
       <g
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M12 7v3" />
-        <path d="M5 14.5v-2.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.5" />
+        <rect x="6" y="10" width="52" height="44" rx="10" />
+        <path d="M32 27 V32" />
+        <path d="M21 39 V36 a4 4 0 0 1 4 -4 H39 a4 4 0 0 1 4 4 V39" />
       </g>
-      {/* The root node carries the accent, as in public/logo.svg. */}
-      <circle cx="12" cy="4.25" r="2.6" fill="var(--primary)" />
+      <circle cx="32" cy="23.5" r="4.5" fill="var(--primary)" />
       <g fill="currentColor">
-        <circle cx="5" cy="17.25" r="2.6" />
-        <circle cx="19" cy="17.25" r="2.6" />
+        <circle cx="21" cy="42" r="4.5" />
+        <circle cx="43" cy="42" r="4.5" />
       </g>
     </svg>
   )
