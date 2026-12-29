@@ -8,9 +8,7 @@
       "type": "registry:ui",
       "title": "Family Tree",
       "description": "A compact, vertical, generation-layered family tree with relationship connectors, calculated kinship badges, focus-relative branch colours, and pan/zoom.",
-      "dependencies": [
-        "cn@^0.5.2"
-      ],
+      "dependencies": ["cn@^0.5.2"],
       "registryDependencies": [
         "badge",
         "button",

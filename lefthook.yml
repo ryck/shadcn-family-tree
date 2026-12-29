@@ -9,6 +9,11 @@ pre-commit:
     - name: format
       # Formats the staged files and stages the result, rather than failing
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,json5,md,mdx,css,yml,yaml,html}"
+      # oxfmt formats files named on the command line even when .oxfmtrc.json
+      # ignores them, and CI diffs the registry against raw `shadcn build`
+      # output, so the generated registry has to be left as built.
+      exclude:
+        - "apps/web/public/r/**"
       run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
