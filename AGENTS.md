@@ -63,13 +63,11 @@ oxlint and oxfmt at the repo root, one pass over everything. No ESLint, no Prett
 Formatting is **no semicolons, double quotes, 2-space indent, 80 columns, ES5 trailing
 commas**. Run `pnpm lint:fix` and `pnpm format`.
 
-When a lint rule is switched off, say why in a comment above it. Both this repo and
-rtk-query-devtools do this consistently.
+When a lint rule is switched off, say why in a comment above it. Every ryck.dev site
+does this.
 
-## Sibling project
+## Sibling projects
 
-`rtk-query-devtools` shares this project's palette, fonts, header/footer patterns, lint and
-format configs, and Base UI + TanStack Start stack. Changes to shared conventions —
-`packages/ui/src/styles/globals.css` tokens, `.oxfmtrc.json`, `.oxlintrc.json`,
-`site-header.tsx` / `site-footer.tsx` / `lib/link.ts` — should land in both so they keep
-reading as one family.
+This is one of the ryck.dev websites, which share a palette, fonts, header/footer
+patterns, lint and format configs, and the Base UI + TanStack Start stack. Keep those
+conventions consistent across all of them so they read as one family.
