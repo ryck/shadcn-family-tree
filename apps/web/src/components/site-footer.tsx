@@ -2,12 +2,6 @@ import { HeartIcon } from "lucide-react"
 
 import { textLink } from "@/lib/link"
 
-/**
- * Outbound only. The header already carries the internal routes, and repeating
- * them here would just be a second nav.
- */
-const LINKS = [{ href: "https://ui.shadcn.com", label: "shadcn/ui" }]
-
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
@@ -47,20 +41,6 @@ export function SiteFooter() {
             </a>
           </span>
         </span>
-
-        <div className="flex flex-wrap gap-4">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className={textLink}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
       </div>
     </footer>
   )

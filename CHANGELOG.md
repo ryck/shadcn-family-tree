@@ -2,6 +2,12 @@
 
 What changed in the family tree component, its registry item and this site, newest first and grouped by day. Chores, CI and formatting are left out.
 
+## 2026-12-31
+
+### Removed
+
+- The shadcn/ui link in the site footer.
+
 ## 2026-12-27
 
 ### Added
